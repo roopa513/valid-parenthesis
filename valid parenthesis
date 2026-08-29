@@ -1,0 +1,14 @@
+class Solution:
+  def paren(self, s) -> bool:
+    stack = []
+    k = {")": "(", "}": "{", "]": "["}
+    for i in s:
+      if i in k:
+        t = stack.pop()
+        if k[i] != t:
+          return False
+      else:
+        stack.append(i)
+    return not stack
+s = "{}"
+print(Solution().paren(s))
